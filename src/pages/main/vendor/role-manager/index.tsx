@@ -387,7 +387,7 @@ export default function RoleManagerPage() {
       {/* Add / Edit Left-side Slider (Sheet) */}
       <Sheet open={isModalOpen} onOpenChange={setIsModalOpen}>
         <SheetContent side="right" className="data-[side=right]:w-full data-[side=right]:sm:max-w-lg data-[side=right]:md:max-w-xl overflow-y-auto p-5 sm:p-6">
-          <form onSubmit={handleSave} className="flex flex-col h-full">
+          <form onSubmit={handleSave} className="flex flex-col min-h-full">
             <SheetHeader className="border-b border-gray-100 pb-4 dark:border-white/5">
               <SheetTitle className="text-base font-bold text-gray-800 dark:text-white/90">
                 {editingUser ? "Edit User Role" : "Add New User"}
@@ -504,7 +504,7 @@ export default function RoleManagerPage() {
               </div>
             </div>
 
-            <SheetFooter className="flex items-center justify-end gap-2 border-t border-gray-100 pt-4 dark:border-white/5 mt-auto">
+            <SheetFooter className="mt-auto flex flex-row items-center justify-end gap-3 border-t border-gray-100 pt-4 pb-6 dark:border-white/5">
               <Button
                 type="button"
                 variant="outline"

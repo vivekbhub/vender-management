@@ -1131,7 +1131,7 @@ export default function VendorPaymentManagementPage() {
                 )}
               </div>
 
-              <SheetFooter className="border-t border-gray-100 pt-4 dark:border-white/5 flex gap-2">
+              <SheetFooter className="flex flex-row items-center justify-end gap-3 border-t border-gray-100 pt-4 pb-6 dark:border-white/5">
                 <Button variant="outline" size="sm" onClick={() => setViewingPayment(null)}>
                   Close
                 </Button>
@@ -1343,7 +1343,7 @@ export default function VendorPaymentManagementPage() {
             </div>
           </div>
 
-          <SheetFooter className="mt-6 border-t border-gray-100 pt-4 dark:border-white/5">
+          <SheetFooter className="mt-6 flex flex-row items-center justify-end gap-3 border-t border-gray-100 pt-4 pb-6 dark:border-white/5">
             <Button variant="outline" onClick={() => setIsRecordPaymentOpen(false)}>
               Cancel
             </Button>
@@ -1452,7 +1452,7 @@ export default function VendorPaymentManagementPage() {
             </div>
           )}
 
-          <SheetFooter className="mt-6 border-t border-gray-100 pt-4 dark:border-white/5">
+          <SheetFooter className="mt-6 flex flex-row items-center justify-end gap-3 border-t border-gray-100 pt-4 pb-6 dark:border-white/5">
             <Button variant="outline" onClick={() => setIsEditOpen(false)}>
               Cancel
             </Button>
