@@ -86,7 +86,7 @@ const DEFAULT_NEW_ORDER: NewProductOrderForm = {
   currentRevision: "Rev A",
   productName: "",
   productSku: "",
-  category: "CNC Precision Machining",
+  category: "Machining",
   cncMaterial: "Stainless Steel SS316L",
   machineRequired: "5-Axis DMG Mori CNC",
   givenQuantity: 100,
@@ -132,7 +132,7 @@ export default function ProductOrderListPage() {
 
       const matchMonth =
         monthFilter === "All" ||
-        o.month.toLowerCase().startsWith(monthFilter.toLowerCase());
+        o.month.toLowerCase().startsWith(monthFilter.slice(0, 3).toLowerCase());
 
       const matchStatus =
         statusFilter === "All" || o.status === statusFilter;
@@ -1012,11 +1012,10 @@ export default function ProductOrderListPage() {
                 <ReactSelect
                   value={{ value: newOrder.category, label: newOrder.category }}
                   options={[
-                    { value: "CNC Precision Machining", label: "CNC Precision Machining" },
-                    { value: "5-Axis Milling & Turning", label: "5-Axis Milling & Turning" },
-                    { value: "Aerospace Structural Parts", label: "Aerospace Structural Parts" },
-                    { value: "Actuators & Hydraulics", label: "Actuators & Hydraulics" },
-                    { value: "Turbine & Power Components", label: "Turbine & Power Components" },
+                    { value: "Machining", label: "Machining" },
+                    { value: "3 Axis Machining", label: "3 Axis Machining" },
+                    { value: "4 Axis Machining", label: "4 Axis Machining" },
+                    { value: "Turning Machining", label: "Turning Machining" },
                   ]}
                   onChange={(opt) => {
                     if (opt) setNewOrder((prev) => ({ ...prev, category: opt.value }));
