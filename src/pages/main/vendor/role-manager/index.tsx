@@ -36,7 +36,7 @@ import {
 } from "@/icons";
 import { useState } from "react";
 
-export type UserRole = "Admin" | "Manager" | "Customer";
+export type UserRole = "Admin" | "Manager" | "Accountant" | "Customer";
 
 export interface RoleUser {
   id: string;
@@ -49,9 +49,10 @@ export interface RoleUser {
   createdAt: string;
 }
 
-const roleBadgeColor: Record<UserRole, "primary" | "warning" | "success"> = {
+const roleBadgeColor: Record<UserRole, "primary" | "warning" | "info" | "success"> = {
   Admin: "primary",
   Manager: "warning",
+  Accountant: "info",
   Customer: "success",
 };
 
@@ -95,6 +96,16 @@ const initialUsers: RoleUser[] = [
     department: "Sales & Account Management",
     status: "active",
     createdAt: "2024-04-18",
+  },
+  {
+    id: "usr-008",
+    name: "Neha Kulkarni",
+    email: "neha.kulkarni@apexprecision.com",
+    phone: "+91 98230 55008",
+    role: "Accountant",
+    department: "Finance, Billing & TDS",
+    status: "active",
+    createdAt: "2024-05-02",
   },
   {
     id: "usr-005",
@@ -215,6 +226,7 @@ export default function RoleManagerPage() {
     All: users.length,
     Admin: users.filter((u) => u.role === "Admin").length,
     Manager: users.filter((u) => u.role === "Manager").length,
+    Accountant: users.filter((u) => u.role === "Accountant").length,
     Customer: users.filter((u) => u.role === "Customer").length,
   };
 
@@ -222,13 +234,13 @@ export default function RoleManagerPage() {
     <div>
       <PageMeta
         title="Role Manager | Vendor Management | Admin"
-        description="Manage system user roles — Admin, Manager, and Customer — with full CRUD operations."
+        description="Manage system user roles — Admin, Manager, Accountant, and Customer — with full CRUD operations."
       />
       <PageBreadcrumb pageTitle="Role Manager" />
 
       {/* KPI Cards */}
-      <div className="mb-6 grid grid-cols-2 gap-4 sm:grid-cols-4">
-        {(["All", "Admin", "Manager", "Customer"] as const).map((role) => (
+      <div className="mb-6 grid grid-cols-2 gap-4 sm:grid-cols-5">
+        {(["All", "Admin", "Manager", "Accountant", "Customer"] as const).map((role) => (
           <button
             key={role}
             type="button"
@@ -268,7 +280,7 @@ export default function RoleManagerPage() {
               User Role Directory
             </h3>
             <p className="mt-0.5 text-xs text-gray-500 dark:text-gray-400">
-              Manage access roles for Admins, Managers, and Customers across the platform.
+              Manage access roles for Admins, Managers, Accountants, and Customers across the platform.
             </p>
           </div>
           <Button variant="default" size="sm" onClick={openAdd} className="gap-1.5">
@@ -405,8 +417,8 @@ export default function RoleManagerPage() {
                 <label className="mb-2 block text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">
                   Select Role *
                 </label>
-                <div className="grid grid-cols-3 gap-2">
-                  {(["Admin", "Manager", "Customer"] as UserRole[]).map((r) => (
+                <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+                  {(["Admin", "Manager", "Accountant", "Customer"] as UserRole[]).map((r) => (
                     <button
                       key={r}
                       type="button"
@@ -431,7 +443,9 @@ export default function RoleManagerPage() {
                           ? "Full system access"
                           : r === "Manager"
                             ? "Module management"
-                            : "Order & view only"}
+                            : r === "Accountant"
+                              ? "Payments, invoices & TDS"
+                              : "Order & view only"}
                       </span>
                     </button>
                   ))}
